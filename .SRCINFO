@@ -1,0 +1,21 @@
+pkgbase = qcom-property-vault
+	pkgdesc = Property vault management (Qualcomm le-utils)
+	pkgver = 1.1.0
+	pkgrel = 1
+	url = https://git.codelinaro.org/clo/le/le-utils
+	install = qcom-property-vault.install
+	arch = aarch64
+	license = BSD-3-Clause-Clear
+	makedepends = git
+	makedepends = autoconf
+	makedepends = automake
+	makedepends = libtool
+	makedepends = pkg-config
+	depends = glib2
+	depends = systemd
+	source = git+https://git.codelinaro.org/clo/le/le-utils#commit=e53fdf412ac7724af7ec9939674f5357606f7c5b
+	source = 3fea52e052548083f3e7850bb2e6cb32e0ed5578.patch
+	sha256sums = SKIP
+	sha256sums = SKIP
+
+pkgname = qcom-property-vault
