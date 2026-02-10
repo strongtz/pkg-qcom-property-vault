@@ -1,0 +1,84 @@
+From 3fea52e052548083f3e7850bb2e6cb32e0ed5578 Mon Sep 17 00:00:00 2001
+From: Sourabh Banerjee <quic_sbanerje@quicinc.com>
+Date: Sat, 15 Feb 2025 11:54:24 +0530
+Subject: [PATCH] property-vault: remove dependency on syslog-plumber
+
+Included log.h in propery-vault
+
+Change-Id: I6ee99444f3a5c252204feea00601922822d3b58d
+---
+ {syslog-plumber/include => property-vault}/log.h | 2 +-
+ property-vault/properties.c                      | 3 ++-
+ property-vault/property_vault.c                  | 2 ++
+ property-vault/property_vault.h                  | 4 ++--
+ 4 files changed, 7 insertions(+), 4 deletions(-)
+ rename {syslog-plumber/include => property-vault}/log.h (93%)
+
+diff --git a/syslog-plumber/include/log.h b/property-vault/log.h
+similarity index 93%
+rename from syslog-plumber/include/log.h
+rename to property-vault/log.h
+index 37b5889..b67e5c4 100644
+--- a/syslog-plumber/include/log.h
++++ b/property-vault/log.h
+@@ -1,4 +1,4 @@
+-// Copyright (c) 2023 Qualcomm Innovation Center, Inc. All rights reserved.
++// Copyright (c) 2023 - 2025 Qualcomm Innovation Center, Inc. All rights reserved.
+ // SPDX-License-Identifier: BSD-3-Clause-Clear
+ 
+ #include <syslog.h>
+diff --git a/property-vault/properties.c b/property-vault/properties.c
+index 578b8ee..ada7295 100644
+--- a/property-vault/properties.c
++++ b/property-vault/properties.c
+@@ -6,10 +6,11 @@
+ #include <stdbool.h>
+ #include <string.h>
+ #include <malloc.h>
+-#include <log.h>
++#include "log.h"
+ #include <sys/un.h>
+ #include <sys/socket.h>
+ #include <errno.h>
++#include <unistd.h>
+ 
+ static int open_prop_socket()
+ {
+diff --git a/property-vault/property_vault.c b/property-vault/property_vault.c
+index 43c24df..b2df653 100644
+--- a/property-vault/property_vault.c
++++ b/property-vault/property_vault.c
+@@ -41,8 +41,10 @@
+ #include <fcntl.h>
+ #include <sys/un.h>
+ #include <errno.h>
++#include <sys/stat.h>
+ 
+ #include "property_vault.h"
++#include "ll.h"
+ 
+ static int persist_storage_ready = 0;
+ 
+diff --git a/property-vault/property_vault.h b/property-vault/property_vault.h
+index 2363a55..69e5b43 100644
+--- a/property-vault/property_vault.h
++++ b/property-vault/property_vault.h
+@@ -37,7 +37,7 @@
+ #define LE_PROP_SRVC_H
+ 
+ #include <stdbool.h>
+-#include <log.h>
++#include "log.h"
+ #include <sys/socket.h>
+ #include <sys/types.h>
+ 
+@@ -157,4 +157,4 @@ property_db* process_getprop_msg(char*);
+  */
+ int create_socket(const char *, int, mode_t, uid_t, gid_t);
+ 
+-#endif /* LE_PROP_SRVC_H */
+\ No newline at end of file
++#endif /* LE_PROP_SRVC_H */
+-- 
+GitLab
+
